@@ -26,7 +26,8 @@ Example commands:
                                 --agent.repval_loss False\
                                 --delay.maximum_delay 20 --delay.obs_window_size 20\
                                 --delay.delay_distribution Uniform\
-                                --delay.delay_Uniform_dist_kwargs.minimum 0 --delay.delay_Uniform_dist_kwargs.maximum 20
+                                --delay.delay_Uniform_dist_kwargs.minimum 0\
+                                --delay.delay_Uniform_dist_kwargs.maximum 20
   ```
 
 - Treating delays as a generic input (referred as **Stack-Dreamer**) with TruncatedGaussian on a Gym environment:
@@ -44,8 +45,10 @@ Example commands:
                                 --agent.repval_loss False\
                                 --delay.maximum_delay 40 --delay.obs_window_size 40\
                                 --delay.delay_distribution TruncatedGaussian\
-                                --delay.delay_TruncatedGaussian_dist_kwargs.minimum 0 --delay.delay_TruncatedGaussian_dist_kwargs.maximum 40\
-                                --delay.delay_TruncatedGaussian_dist_kwargs.mu 10 --delay.delay_TruncatedGaussian_dist_kwargs.scale 1
+                                --delay.delay_TruncatedGaussian_dist_kwargs.minimum 0\
+                                --delay.delay_TruncatedGaussian_dist_kwargs.maximum 40\
+                                --delay.delay_TruncatedGaussian_dist_kwargs.mu 10\
+                                --delay.delay_TruncatedGaussian_dist_kwargs.scale 1
 ```
 
 - **Wait** agent on a Meta-Word environment with added action noise. Replace `wait` with `latest_obs` to switch to Memoryless agent:
@@ -62,7 +65,8 @@ python dreamerv3/main.py --logdir ./logdir/$(date "+%Y%m%d-%H%M%S")\
                             --agent.repval_loss False\
                             --delay.maximum_delay 5 --delay.obs_window_size 5\
                             --delay.delay_distribution Uniform\
-                            --delay.delay_Uniform_dist_kwargs.minimum 0 --delay.delay_Uniform_dist_kwargs.maximum 5
+                            --delay.delay_Uniform_dist_kwargs.minimum 0\
+                            --delay.delay_Uniform_dist_kwargs.maximum 5
 ```
 
 To set the number of particles, use `--agent.dyn.rssm.particles number_of_particles`.
